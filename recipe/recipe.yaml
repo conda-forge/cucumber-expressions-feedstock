@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: cucumber-expressions
+  version: "20.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/cucumber_expressions-${{ version }}.tar.gz
+  sha256: f526dda8f3af10642afd5293ffdbe7b471d3c509633b88af03d05f62b387d294
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - uv-build >=0.13.0,<0.14.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - cucumber_expressions
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Cucumber Expressions - a simpler alternative to Regular Expressions
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/cucumber/cucumber-expressions
+
+extra:
+  recipe-maintainers:
+    - rxm7706
